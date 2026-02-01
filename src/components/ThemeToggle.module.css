@@ -1,0 +1,26 @@
+.toggle {
+  background: #f3f4f6;
+  border: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  transition: all 0.3s;
+}
+
+.toggle:hover {
+  background: #e5e7eb;
+  transform: scale(1.1);
+}
+
+:global(.dark) .toggle {
+  background: #374151;
+}
+
+:global(.dark) .toggle:hover {
+  background: #4b5563;
+}

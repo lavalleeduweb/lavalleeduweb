@@ -1,26 +1,980 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden !important;
+  width: 100%;
+  max-width: 100vw;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  line-height: 1.6;
+  color: #1a1a1a;
+  overflow-x: hidden !important;
+  background: #ffffff;
+  width: 100%;
+  max-width: 100vw;
+  margin: 0;
+  padding: 0;
 }
+
+/* ===================================
+   FIX POINTER-EVENTS
+   Correction des problèmes de clics
+   =================================== */
+
+/* Assurer que les sections sticky ne bloquent pas les clics */
+[class*="headerSection"],
+[class*="header"] {
+  pointer-events: none;
+}
+
+/* Mais les contenus à l'intérieur doivent être cliquables */
+[class*="headerSection"] > *,
+[class*="headerContent"] > * {
+  pointer-events: auto;
+}
+
+/* Les cartes du scroll stack doivent être cliquables */
+[class*="card"],
+[class*="ctaCard"] {
+  pointer-events: auto;
+}
+
+/* Les boutons doivent toujours être cliquables */
+button,
+a,
+input,
+textarea,
+select {
+  pointer-events: auto !important;
+}
+
+/* Les overlays ne doivent pas bloquer */
+[class*="overlay"] {
+  pointer-events: none;
+}
+
+/* Les éléments de fond/décoration ne doivent pas bloquer */
+[class*="background"],
+[class*="particle"],
+[class*="glow"],
+[class*="gradient"] {
+  pointer-events: none;
+}
+
+/* Les animations ne doivent pas bloquer pendant qu'elles se jouent */
+[class*="animate"] {
+  pointer-events: auto;
+}
+
+/* Section Process - zone de scroll stack */
+section[id="process"] {
+  pointer-events: auto;
+}
+
+/* Wrapper du scroll stack */
+[class*="stackWrapper"] {
+  pointer-events: auto;
+}
+
+/* Forcer tous les boutons à être cliquables */
+button,
+a[href],
+[role="button"],
+input,
+textarea,
+select {
+  pointer-events: auto !important;
+  cursor: pointer !important;
+}
+
+/* Les overlays et backgrounds ne doivent jamais bloquer */
+[class*="overlay"],
+[class*="background"],
+[class*="mockup"],
+[class*="particle"],
+[class*="glow"],
+[class*="gradient"],
+[class*="decoration"] {
+  pointer-events: none !important;
+}
+
+/* Les headers sticky ne bloquent pas mais leur contenu oui */
+header,
+[class*="header"][style*="position: sticky"],
+[class*="header"][style*="position: fixed"] {
+  pointer-events: none;
+}
+
+header *,
+[class*="header"] * {
+  pointer-events: auto;
+}
+
+/* Les sections ne doivent pas bloquer */
+section {
+  pointer-events: auto !important;
+}
+
+/* Fix spécifique pour le Hero avec mockups 3D */
+[class*="hero"] [class*="mockup"],
+[class*="hero"] [class*="device"],
+[class*="hero"] [class*="3d"] {
+  pointer-events: none !important;
+}
+
+/* Les boutons du Hero doivent rester cliquables */
+[class*="hero"] button,
+[class*="hero"] a {
+  pointer-events: auto !important;
+  position: relative;
+  z-index: 20;
+}
+
+/* =======================================
+   BACKGROUNDS ANIMÉS POUR TOUTES SECTIONS
+   ======================================= */
+
+/* Background de base pour toutes les sections */
+section {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Gradient de fond animé */
+section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: 
+    radial-gradient(circle at 20% 30%, rgba(99, 102, 241, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(139, 92, 246, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(236, 72, 153, 0.05) 0%, transparent 50%);
+  animation: gradientFloat 20s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes gradientFloat {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(30px, -30px) scale(1.1);
+  }
+  66% {
+    transform: translate(-30px, 30px) scale(0.9);
+  }
+}
+
+/* Grille subtile animée */
+section::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(rgba(139, 92, 246, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(139, 92, 246, 0.02) 1px, transparent 1px);
+  background-size: 50px 50px;
+  animation: gridMove 30s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes gridMove {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 50px 50px;
+  }
+}
+
+/* Le contenu doit être au-dessus */
+section > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* =======================================
+   PARTICULES PAR SECTION (toutes en violet)
+   ======================================= */
+
+/* Services - violet */
+#services::before {
+  background: 
+    radial-gradient(circle at 20% 30%, rgba(99, 102, 241, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(139, 92, 246, 0.08) 0%, transparent 50%);
+}
+
+/* Process - violet */
+#process::before {
+  background: 
+    radial-gradient(circle at 20% 30%, rgba(99, 102, 241, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(139, 92, 246, 0.08) 0%, transparent 50%);
+}
+
+/* Portfolio - violet */
+#portfolio::before {
+  background: 
+    radial-gradient(circle at 20% 30%, rgba(99, 102, 241, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(139, 92, 246, 0.08) 0%, transparent 50%);
+}
+
+/* Pricing - violet intense */
+#pricing::before {
+  background: 
+    radial-gradient(circle at 20% 30%, rgba(99, 102, 241, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(139, 92, 246, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(236, 72, 153, 0.08) 0%, transparent 50%);
+}
+
+/* Contact - violet */
+#contact::before {
+  background: 
+    radial-gradient(circle at 20% 30%, rgba(99, 102, 241, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(139, 92, 246, 0.08) 0%, transparent 50%);
+}
+
+/* =======================================
+   CERCLES DÉCORATIFS
+   ======================================= */
+
+#services {
+  background: 
+    radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.03), transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(139, 92, 246, 0.03), transparent 40%);
+}
+
+#pricing {
+  background: 
+    radial-gradient(circle at 15% 30%, rgba(139, 92, 246, 0.05), transparent 40%),
+    radial-gradient(circle at 85% 70%, rgba(236, 72, 153, 0.05), transparent 40%);
+}
+
+#contact {
+  background: 
+    radial-gradient(circle at 20% 40%, rgba(236, 72, 153, 0.05), transparent 40%),
+    radial-gradient(circle at 80% 60%, rgba(244, 114, 182, 0.05), transparent 40%);
+}
+
+/* =======================================
+   FOND UNIFORME (pas d'alternance)
+   ======================================= */
+
+section {
+  background-color: transparent;
+}
+
+/* =======================================
+   VARIANTES D'INTENSITÉ
+   ======================================= */
+
+/* Hero - plus intense */
+#accueil::before,
+#hero::before {
+  opacity: 1.5;
+}
+
+/* Services - moyen */
+#services::before {
+  opacity: 1;
+}
+
+/* Process - léger */
+#process::before {
+  opacity: 0.8;
+}
+
+/* Pricing - intense */
+#pricing::before {
+  opacity: 1.3;
+}
+
+/* Contact - moyen */
+#contact::before {
+  opacity: 1;
+}
+
+/* Footer - très léger */
+footer::before {
+  opacity: 0.5;
+}
+
+/* =====================================================
+   🎨 CORRECTIONS RESPONSIVE COMPLÈTES
+   ===================================================== */
+
+/* === IMAGES RESPONSIVES === */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* === CONTENEURS === */
+.container,
+[class*="container"],
+[class*="Container"] {
+  width: 100%;
+  max-width: 100%;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+@media (min-width: 640px) {
+  .container,
+  [class*="container"] {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container,
+  [class*="container"] {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+/* === TOUCH TARGETS MOBILES === */
+@media (max-width: 768px) {
+  button,
+  a,
+  [role="button"],
+  input[type="checkbox"],
+  input[type="radio"] {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0.75rem 1rem;
+  }
+  
+  nav a,
+  nav button {
+    padding: 0.875rem 1rem;
+  }
+}
+
+/* === TYPOGRAPHIE RESPONSIVE === */
+@media (max-width: 480px) {
+  h1 { font-size: 1.75rem !important; }
+  h2 { font-size: 1.5rem !important; }
+  h3 { font-size: 1.25rem !important; }
+  p { font-size: 0.875rem; }
+}
+
+@media (min-width: 481px) and (max-width: 768px) {
+  h1 { font-size: 2rem !important; }
+  h2 { font-size: 1.75rem !important; }
+  h3 { font-size: 1.375rem !important; }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  h1 { font-size: 2.5rem !important; }
+  h2 { font-size: 2rem !important; }
+  h3 { font-size: 1.5rem !important; }
+}
+
+/* =====================================================
+   🧭 HEADER - Corrections
+   ===================================================== */
+
+@media (max-width: 768px) {
+  [class*="header"] [class*="container"] {
+    padding: 1rem 1.5rem;
+    gap: 1rem;
+  }
+  
+  [class*="header"].scrolled [class*="container"] {
+    max-width: calc(100% - 2rem);
+    padding: 0.5rem 0.75rem;
+    margin-top: 0.75rem;
+  }
+  
+  [class*="logoText"] {
+    font-size: 1rem !important;
+  }
+  
+  [class*="navItem"] {
+    padding: 0.625rem 1rem;
+    min-width: 70px;
+    gap: 0.375rem;
+  }
+  
+  [class*="navIcon"] {
+    width: 18px;
+    height: 18px;
+  }
+  
+  [class*="navLabel"] {
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  [class*="header"].scrolled [class*="container"] {
+    max-width: calc(100% - 1rem);
+  }
+  
+  [class*="navItem"] {
+    min-width: 60px;
+    padding: 0.5rem 0.75rem;
+  }
+  
+  [class*="navLabel"] {
+    font-size: 0.6875rem;
+  }
+}
+
+/* =====================================================
+   🎨 HERO - Corrections
+   ===================================================== */
+
+@media (max-width: 1024px) {
+  [class*="hero"] [class*="content"] {
+    grid-template-columns: 1fr !important;
+    text-align: center;
+    gap: 3rem;
+    padding-top: 5rem;
+  }
+  
+  [class*="hero"] [class*="description"] {
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+  
+  [class*="mockupContainer"] {
+    height: 500px;
+    padding-bottom: 3rem;
+  }
+  
+  [class*="macbook"] {
+    width: 500px;
+  }
+  
+  [class*="iphone"] {
+    width: 150px;
+    bottom: -5%;
+    right: 5%;
+  }
+}
+
+@media (max-width: 768px) {
+  [class*="hero"] {
+    min-height: auto !important;
+    padding: 0 1rem;
+  }
+  
+  [class*="hero"] [class*="content"] {
+    padding-top: 5rem;
+    gap: 2rem;
+  }
+  
+  [class*="hero"] [class*="title"] {
+    font-size: 2rem !important;
+    line-height: 1.2;
+  }
+  
+  [class*="hero"] [class*="description"] {
+    font-size: 1rem;
+  }
+  
+  [class*="hero"] [class*="badge"] {
+    font-size: 0.8125rem;
+    padding: 0.4rem 0.875rem;
+  }
+  
+  [class*="hero"] [class*="ctaButton"] {
+    padding: 0.875rem 1.75rem;
+    font-size: 0.9375rem;
+  }
+  
+  [class*="mockupContainer"] {
+    height: 400px;
+    padding-bottom: 2rem;
+  }
+  
+  [class*="macbook"] {
+    width: 400px;
+  }
+  
+  [class*="iphone"] {
+    display: none !important;
+  }
+  
+  [class*="websitePreview"] {
+    padding: 1rem;
+    min-height: 200px;
+  }
+  
+  [class*="previewContent"] {
+    grid-template-columns: 1fr !important;
+    gap: 0.75rem;
+  }
+  
+  [class*="previewBox"] {
+    height: 80px;
+  }
+}
+
+@media (max-width: 480px) {
+  [class*="hero"] [class*="title"] {
+    font-size: 1.75rem !important;
+  }
+  
+  [class*="hero"] [class*="description"] {
+    font-size: 0.9375rem;
+  }
+  
+  [class*="macbook"] {
+    width: 320px;
+  }
+  
+  [class*="mockupContainer"] {
+    height: 350px;
+  }
+}
+
+/* =====================================================
+   🛠️ SERVICES - Corrections
+   ===================================================== */
+
+@media (max-width: 640px) {
+  [class*="services"] [class*="grid"] {
+    grid-template-columns: 1fr !important;
+    gap: 1.25rem;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1023px) {
+  [class*="services"] [class*="grid"] {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  [class*="services"] [class*="grid"] {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+}
+
+@media (max-width: 768px) {
+  [class*="services"] [class*="card"] {
+    padding: 1.5rem;
+  }
+  
+  [class*="services"] [class*="iconWrapper"] {
+    width: 56px;
+    height: 56px;
+  }
+  
+  [class*="services"] [class*="icon"] {
+    width: 28px !important;
+    height: 28px !important;
+  }
+  
+  [class*="services"] [class*="cardTitle"] {
+    font-size: 1.125rem;
+  }
+  
+  [class*="services"] [class*="cardDescription"] {
+    font-size: 0.875rem;
+  }
+}
+
+/* =====================================================
+   📋 PROCESS - Corrections
+   ===================================================== */
+
+@media (max-width: 768px) {
+  [class*="process"] [class*="title"] {
+    font-size: 1.875rem !important;
+  }
+  
+  [class*="process"] [class*="subtitle"] {
+    font-size: 0.9375rem;
+  }
+  
+  [class*="process"] [class*="headerSection"] {
+    top: 4rem;
+    padding: 1.5rem 1rem;
+  }
+  
+  [class*="process"] [class*="headerContent"] {
+    padding: 1.5rem 1.25rem;
+  }
+  
+  [class*="process"] [class*="stackWrapper"] {
+    padding: 8rem 1rem 15rem;
+    min-height: 450vh;
+  }
+  
+  [class*="process"] [class*="cardInner"] {
+    padding: 1.5rem;
+  }
+  
+  [class*="process"] [class*="cardHeader"] {
+    flex-direction: column;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+  
+  [class*="process"] [class*="numberBadge"] {
+    width: 3rem;
+    height: 3rem;
+    font-size: 1.125rem;
+  }
+  
+  [class*="process"] [class*="stepTitle"] {
+    font-size: 1.5rem;
+  }
+  
+  [class*="process"] [class*="stepDescription"] {
+    font-size: 0.875rem;
+  }
+  
+  [class*="process"] [class*="stepDetails"] {
+    grid-template-columns: 1fr !important;
+  }
+  
+  [class*="process"] [class*="ctaCardInner"] {
+    padding: 2.5rem 1.5rem;
+    min-height: 280px;
+  }
+  
+  [class*="process"] [class*="ctaTitle"] {
+    font-size: 1.5rem;
+  }
+  
+  [class*="process"] [class*="ctaButton"] {
+    padding: 0.875rem 1.75rem;
+    font-size: 0.9375rem;
+  }
+}
+
+/* =====================================================
+   🖼️ PORTFOLIO - Corrections
+   ===================================================== */
+
+@media (max-width: 640px) {
+  [class*="portfolio"] [class*="grid"] {
+    grid-template-columns: 1fr !important;
+    gap: 1.5rem;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1023px) {
+  [class*="portfolio"] [class*="grid"] {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  [class*="portfolio"] [class*="grid"] {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+}
+
+@media (max-width: 768px) {
+  [class*="portfolio"] [class*="title"] {
+    font-size: 2rem !important;
+  }
+  
+  [class*="portfolio"] [class*="cardContent"] {
+    padding: 1.25rem;
+  }
+  
+  [class*="portfolio"] [class*="imageContainer"] {
+    height: 12rem;
+  }
+}
+
+/* =====================================================
+   💰 PRICING - Corrections
+   ===================================================== */
+
+@media (max-width: 640px) {
+  [class*="pricing"] [class*="grid"] {
+    grid-template-columns: 1fr !important;
+    gap: 1.5rem;
+  }
+  
+  [class*="pricing"] [class*="popular"] {
+    transform: scale(1) !important;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1023px) {
+  [class*="pricing"] [class*="grid"] {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  [class*="pricing"] [class*="grid"] {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+}
+
+@media (max-width: 768px) {
+  [class*="pricing"] [class*="cardInner"] {
+    padding: 1.75rem 1.5rem;
+  }
+  
+  [class*="pricing"] [class*="iconBg"] {
+    width: 64px;
+    height: 64px;
+  }
+  
+  [class*="pricing"] [class*="icon"] {
+    width: 32px !important;
+    height: 32px !important;
+  }
+  
+  [class*="pricing"] [class*="planName"] {
+    font-size: 1.5rem;
+  }
+  
+  [class*="pricing"] [class*="price"] {
+    font-size: 2.5rem;
+  }
+  
+  [class*="pricing"] [class*="currency"] {
+    font-size: 1.25rem;
+  }
+  
+  [class*="pricing"] [class*="feature"] {
+    font-size: 0.8125rem;
+  }
+  
+  [class*="pricing"] [class*="ctaButton"] {
+    padding: 0.875rem 1.5rem;
+    font-size: 0.9375rem;
+  }
+}
+
+/* =====================================================
+   📧 CONTACT - Corrections
+   ===================================================== */
+
+@media (max-width: 768px) {
+  [class*="contact"] {
+    padding: 4rem 1rem;
+  }
+  
+  [class*="contact"] [class*="title"] {
+    font-size: 2rem !important;
+  }
+  
+  [class*="contact"] [class*="subtitle"] {
+    font-size: 1rem;
+  }
+  
+  [class*="contact"] [class*="form"] {
+    gap: 1.25rem;
+  }
+  
+  [class*="contact"] [class*="input"],
+  [class*="contact"] [class*="textarea"],
+  [class*="contact"] [class*="select"] {
+    padding: 0.875rem 1rem;
+    font-size: 1rem;
+  }
+  
+  [class*="contact"] [class*="submitButton"] {
+    padding: 0.875rem 1.5rem;
+  }
+  
+  [class*="contact"] [class*="contactMethods"] {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+}
+
+/* =====================================================
+   🦶 FOOTER - Corrections
+   ===================================================== */
+
+@media (max-width: 640px) {
+  [class*="footer"] [class*="mainContent"] {
+    grid-template-columns: 1fr !important;
+    gap: 2rem;
+  }
+  
+  [class*="footer"] [class*="bottomSection"] {
+    flex-direction: column;
+    text-align: center;
+    gap: 1rem;
+  }
+  
+  [class*="footer"] [class*="legalLinks"] {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1023px) {
+  [class*="footer"] [class*="mainContent"] {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 2.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  [class*="footer"] {
+    padding: 3rem 0 1.5rem;
+  }
+  
+  [class*="footer"] [class*="column"] {
+    gap: 0.875rem;
+  }
+  
+  [class*="footer"] [class*="logoText"] {
+    font-size: 1.125rem;
+  }
+  
+  [class*="footer"] [class*="description"] {
+    font-size: 0.875rem;
+  }
+  
+  [class*="footer"] [class*="socialLink"] {
+    width: 36px;
+    height: 36px;
+  }
+  
+  [class*="footer"] [class*="columnTitle"] {
+    font-size: 0.8125rem;
+  }
+  
+  [class*="footer"] [class*="link"],
+  [class*="footer"] [class*="contactLink"],
+  [class*="footer"] [class*="contactText"] {
+    font-size: 0.875rem;
+  }
+}
+
+/* =====================================================
+   ⚡ PERFORMANCE & ACCESSIBILITÉ
+   ===================================================== */
+
+/* Réduire les animations sur mobile */
+@media (max-width: 768px) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.3s !important;
+    transition-duration: 0.2s !important;
+  }
+  
+  /* Réduire les animations sur mobile */
+  section::before {
+    animation-duration: 40s;
+  }
+  
+  section::after {
+    animation-duration: 60s;
+  }
+}
+
+/* Respecter les préférences utilisateur */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Améliorer le contraste pour l'accessibilité */
+@media (prefers-contrast: high) {
+  * {
+    border-width: 2px !important;
+  }
+  
+  button,
+  a {
+    text-decoration: underline !important;
+  }
+}
+
+/* =====================================================
+   🔍 Z-INDEX & STACKING CONTEXT
+   ===================================================== */
+
+[class*="loadingScreen"] { z-index: 99999; }
+[class*="cursor"] { z-index: 10000; }
+header, [class*="header"] { z-index: 100; }
+[class*="modal"] { z-index: 1000; }
+[class*="overlay"] { z-index: 50; }
+[class*="dropdown"] { z-index: 90; }
+
+.scroll-stack-card {
+  z-index: auto;
+}
+
+.scroll-stack-card.active {
+  z-index: 10;
+}
+
+.scroll-stack-card.inactive {
+  z-index: -1;
+  visibility: hidden;
+}
+
+/* =====================================================
+   ✨ UTILITIES RESPONSIVES
+   ===================================================== */
+
+@media (max-width: 768px) {
+  .hide-mobile {
+    display: none !important;
+  }
+}
+
+@media (min-width: 769px) {
+  .hide-desktop {
+    display: none !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .mobile-only {
+    display: block !important;
+  }
+}
+
+@media (min-width: 769px) {
+  .mobile-only {
+    display: none !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .desktop-only {
+    display: none !important;
+  }
+}
+
+@media (min-width: 769px) {
+  .desktop-only {
+    display: block !important;
+  }
+}
+
+/* =====================================================
+   🎉 FIN DES CORRECTIONS RESPONSIVE
+   Votre site est maintenant 100% responsive !
+   ===================================================== */

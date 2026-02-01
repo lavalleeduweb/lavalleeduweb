@@ -1,0 +1,407 @@
+/* =======================================
+   HEADER AVEC RÉTRÉCISSEMENT AU SCROLL
+   Version Mobile - Logo seul (sans texte)
+   ======================================= */
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Container qui change de taille */
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 1.5rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(20px) saturate(180%);
+  border-radius: 0;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+/* État scrollé - navbar compacte centrée */
+.header.scrolled .container {
+  max-width: 600px;
+  padding: 0.75rem 1rem;
+  border-radius: 9999px;
+  margin-top: 1rem;
+  box-shadow: 
+    0 10px 40px rgba(0, 0, 0, 0.1),
+    0 0 0 1px rgba(139, 92, 246, 0.1);
+  justify-content: center;
+}
+
+/* =======================================
+   LOGO
+   ======================================= */
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  color: inherit;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  opacity: 1;
+  transform: scale(1);
+}
+
+.logo:hover {
+  transform: scale(1.05);
+}
+
+.logoImage {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.logoText {
+  font-size: 1.25rem;
+  font-weight: bold;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  white-space: nowrap;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Logo disparaît au scroll (sauf sur mobile où on garde juste l'image) */
+.logo.logoHidden {
+  opacity: 0;
+  transform: scale(0.8);
+  pointer-events: none;
+  position: absolute;
+  width: 0;
+  overflow: hidden;
+}
+
+/* =======================================
+   NAVIGATION
+   ======================================= */
+
+.nav {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* État compact au scroll */
+.nav.navCompact {
+  gap: 0.25rem;
+  flex: 1;
+  justify-content: space-around;
+}
+
+/* =======================================
+   ITEMS DE NAVIGATION
+   ======================================= */
+
+.navItem {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  padding: 0.75rem 1.5rem;
+  background: transparent;
+  border: none;
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  color: #64748b;
+  min-width: 100px;
+}
+
+/* État compact */
+.nav.navCompact .navItem {
+  padding: 0.625rem 0.75rem;
+  min-width: 85px;
+  gap: 0.375rem;
+}
+
+.navItem:hover {
+  background: rgba(139, 92, 246, 0.08);
+  transform: translateY(-2px);
+}
+
+/* Item actif avec style violet */
+.navItem.active {
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  color: white;
+  box-shadow: 
+    0 4px 12px rgba(139, 92, 246, 0.4),
+    0 0 0 3px rgba(139, 92, 246, 0.1);
+  transform: translateY(-2px);
+}
+
+.navItem.active:hover {
+  box-shadow: 
+    0 6px 16px rgba(139, 92, 246, 0.5),
+    0 0 0 3px rgba(139, 92, 246, 0.15);
+}
+
+/* =======================================
+   ICÔNES
+   ======================================= */
+
+.navIconWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  transition: transform 0.3s;
+}
+
+.navIcon {
+  transition: all 0.3s;
+  display: block;
+}
+
+.navItem:hover .navIcon {
+  transform: scale(1.1);
+}
+
+.navItem.active .navIcon {
+  color: white;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+/* =======================================
+   LABELS
+   ======================================= */
+
+.navLabel {
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-align: center;
+  transition: all 0.3s;
+  white-space: nowrap;
+  line-height: 1;
+  display: block;
+}
+
+/* Label plus petit en mode compact */
+.nav.navCompact .navLabel {
+  font-size: 0.75rem;
+  line-height: 1;
+}
+
+.navItem.active .navLabel {
+  color: white;
+  font-weight: 600;
+}
+
+/* =======================================
+   ANIMATIONS D'ENTRÉE
+   ======================================= */
+
+@keyframes slideDown {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.header {
+  animation: slideDown 0.6s ease-out;
+}
+
+/* =======================================
+   RESPONSIVE DESIGN
+   ======================================= */
+
+/* Tablettes (768px - 1024px) */
+@media (max-width: 1024px) {
+  .container {
+    padding: 1.25rem 1.75rem;
+    gap: 1.5rem;
+  }
+
+  .header.scrolled .container {
+    max-width: calc(100% - 4rem);
+    padding: 0.625rem 0.875rem;
+  }
+
+  .logoImage {
+    width: 36px;
+    height: 36px;
+  }
+
+  .logoText {
+    font-size: 1.125rem;
+  }
+
+  .navItem {
+    padding: 0.625rem 1.25rem;
+    min-width: 85px;
+  }
+
+  .nav.navCompact .navItem {
+    padding: 0.5rem 0.625rem;
+    min-width: 75px;
+  }
+}
+
+/* =======================================
+   MOBILE - MASQUER LE TEXTE "LAVALLEE DU WEB"
+   ======================================= */
+
+@media (max-width: 767px) {
+  .container {
+    padding: 1rem 1.5rem;
+    gap: 1rem;
+  }
+
+  .header.scrolled .container {
+    max-width: calc(100% - 2rem);
+    padding: 0.5rem 0.75rem;
+    margin-top: 0.75rem;
+  }
+
+  /* MASQUER LE TEXTE SUR MOBILE */
+  .logoText {
+    display: none !important;
+  }
+
+  /* Ajuster la taille du logo image */
+  .logoImage {
+    width: 32px;
+    height: 32px;
+  }
+
+  /* Le logo prend moins de place */
+  .logo {
+    gap: 0;
+    min-width: auto;
+  }
+
+  .nav {
+    gap: 0.25rem;
+  }
+
+  .nav.navCompact {
+    gap: 0.125rem;
+  }
+
+  .navItem {
+    padding: 0.625rem 1rem;
+    min-width: 70px;
+    gap: 0.375rem;
+  }
+
+  .nav.navCompact .navItem {
+    padding: 0.5rem 0.625rem;
+    min-width: 65px;
+  }
+
+  .navIcon {
+    width: 18px;
+    height: 18px;
+  }
+
+  .navLabel {
+    font-size: 0.75rem;
+  }
+
+  .nav.navCompact .navLabel {
+    font-size: 0.6875rem;
+  }
+}
+
+/* Très petits mobiles (320px - 480px) */
+@media (max-width: 480px) {
+  .header.scrolled .container {
+    max-width: calc(100% - 1rem);
+    padding: 0.5rem 0.5rem;
+  }
+
+  .logoImage {
+    width: 28px;
+    height: 28px;
+  }
+
+  .navItem {
+    min-width: 60px;
+    padding: 0.5rem 0.75rem;
+  }
+
+  .nav.navCompact .navItem {
+    min-width: 55px;
+    padding: 0.5rem 0.5rem;
+  }
+
+  .navLabel {
+    font-size: 0.6875rem;
+  }
+
+  .nav.navCompact .navLabel {
+    font-size: 0.625rem;
+  }
+
+  .navIcon {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+/* =======================================
+   AMÉLIORATION PERFORMANCE
+   ======================================= */
+
+.header,
+.container,
+.logo,
+.logoImage,
+.logoText,
+.nav,
+.navItem {
+  will-change: transform, opacity;
+}
+
+/* Désactiver will-change après animation */
+.header:not(.scrolled) {
+  will-change: auto;
+}
+
+/* Mode sombre (si vous l'utilisez) */
+:global(.dark) .container {
+  background: rgba(15, 23, 42, 0.8);
+  box-shadow: 0 1px 3px rgba(255, 255, 255, 0.05);
+}
+
+:global(.dark) .header.scrolled .container {
+  box-shadow: 
+    0 10px 40px rgba(0, 0, 0, 0.3),
+    0 0 0 1px rgba(139, 92, 246, 0.2);
+}
+
+:global(.dark) .navItem {
+  color: #94a3b8;
+}
+
+:global(.dark) .navItem:hover {
+  background: rgba(139, 92, 246, 0.15);
+}
+
+:global(.dark) .navItem.active {
+  color: white;
+}

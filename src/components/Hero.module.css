@@ -1,0 +1,565 @@
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 1.5rem;
+  background: linear-gradient(to bottom right, #f9fafb, #ffffff);
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.content {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding-top: 6rem;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+@media (max-width: 1024px) {
+  .content {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 3rem;
+  }
+}
+
+.textContent {
+  z-index: 10;
+}
+
+.badge {
+  display: inline-block;
+  margin-bottom: 1.5rem;
+  padding: 0.5rem 1rem;
+  background: #f3f4f6;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #374151;
+}
+
+.title {
+  font-size: 3.75rem;
+  font-weight: bold;
+  margin-bottom: 1.5rem;
+  color: #111827;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+
+.gradient {
+  background: linear-gradient(to right, #2563eb, #9333ea);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.description {
+  font-size: 1.25rem;
+  color: #6b7280;
+  margin-bottom: 2.5rem;
+  max-width: 500px;
+  line-height: 1.75;
+}
+
+@media (max-width: 1024px) {
+  .description {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+.ctaButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #111827;
+  color: white;
+  padding: 1rem 2rem;
+  border-radius: 9999px;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-size: 1rem;
+}
+
+.ctaButton:hover {
+  background: #1f2937;
+  transform: scale(1.05);
+}
+
+.ctaButton svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  transition: transform 0.3s;
+}
+
+.ctaButton:hover svg {
+  transform: translateX(4px);
+}
+
+@media (max-width: 768px) {
+  .title {
+    font-size: 2.5rem;
+  }
+  
+  .content {
+    padding-top: 5rem;
+  }
+}
+
+/* ===== MOCKUP 3D STYLES ===== */
+
+.mockupContainer {
+  position: relative;
+  height: 600px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 4rem;
+}
+
+@media (max-width: 1024px) {
+  .mockupContainer {
+    height: 500px;
+    padding-bottom: 3rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .mockupContainer {
+    height: 400px;
+    padding-bottom: 2rem;
+  }
+}
+
+.mockup3D {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.3s ease-out;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+/* MacBook */
+.macbook {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 600px;
+  max-width: 90%;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.screen {
+  background: #1f2937;
+  border-radius: 12px;
+  padding: 8px;
+  box-shadow: 
+    0 25px 50px -12px rgba(0, 0, 0, 0.25),
+    0 0 0 1px rgba(0, 0, 0, 0.1);
+  transform: translateZ(30px);
+}
+
+.screenContent {
+  background: white;
+  border-radius: 6px;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+}
+
+.browserBar {
+  background: #f3f4f6;
+  padding: 0.75rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.browserDots {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.browserDots span {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #d1d5db;
+}
+
+.browserDots span:nth-child(1) {
+  background: #ef4444;
+}
+
+.browserDots span:nth-child(2) {
+  background: #f59e0b;
+}
+
+.browserDots span:nth-child(3) {
+  background: #10b981;
+}
+
+.browserUrl {
+  flex: 1;
+  background: white;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  color: #6b7280;
+  border: 1px solid #e5e7eb;
+}
+
+.websitePreview {
+  padding: 2rem;
+  background: #f9fafb;
+  min-height: 300px;
+}
+
+.previewPlaceholder {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.previewHeader {
+  height: 80px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 12px;
+  animation: shimmer 3s infinite;
+}
+
+.previewContent {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.previewBox {
+  height: 120px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  animation: float 3s ease-in-out infinite;
+}
+
+.previewBox:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.previewBox:nth-child(2) {
+  animation-delay: 0.5s;
+}
+
+.previewBox:nth-child(3) {
+  animation-delay: 1s;
+}
+
+@keyframes shimmer {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.base {
+  height: 8px;
+  background: linear-gradient(to bottom, #374151, #1f2937);
+  border-radius: 0 0 12px 12px;
+  margin-top: -2px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  transform: translateZ(15px);
+}
+
+/* ===== IPHONE - ANIMATION RAPIDE ===== */
+
+.iphone {
+  position: absolute;
+  bottom: -50%;
+  right: -5%;
+  width: 200px;
+  transform-style: preserve-3d;
+  
+  /* État initial : invisible et hors écran à droite */
+  opacity: 0;
+  transform: translateX(400px) translateY(50px) rotate(-15deg) scale(0.7);
+  transition: transform 0.2s ease-out;
+}
+
+/* Animation plus rapide et plus dynamique */
+.iphone.iphoneAnimated {
+  animation: slideInFromRight 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards,
+             floatPhone 3s ease-in-out 0.8s infinite;
+  opacity: 1;
+}
+
+/* Animation rapide : 0.8s au lieu de 1.4s */
+@keyframes slideInFromRight {
+  0% {
+    opacity: 0;
+    transform: translateX(400px) translateY(50px) rotate(-15deg) scale(0.7);
+  }
+  60% {
+    opacity: 1;
+    transform: translateX(-20px) translateY(-10px) rotate(-3deg) scale(1.05);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) translateY(0) rotate(-5deg) scale(1);
+  }
+}
+
+/* Flottement plus rapide : 3s au lieu de 4s */
+@keyframes floatPhone {
+  0%, 100% {
+    transform: translateY(0) rotate(-5deg);
+  }
+  50% {
+    transform: translateY(-15px) rotate(-5deg);
+  }
+}
+
+.iphoneScreen {
+  background: #1f2937;
+  border-radius: 40px;
+  padding: 12px;
+  box-shadow: 
+    0 20px 25px -5px rgba(0, 0, 0, 0.3),
+    0 0 0 1px rgba(0, 0, 0, 0.1);
+  transform: translateZ(50px) rotate(-5deg);
+}
+
+.iphoneNotch {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 25px;
+  background: #1f2937;
+  border-radius: 0 0 20px 20px;
+  z-index: 10;
+}
+
+.iphoneContent {
+  background: white;
+  border-radius: 32px;
+  overflow: hidden;
+  aspect-ratio: 9 / 19.5;
+}
+
+.mobilePreview {
+  padding: 2rem 1rem;
+  background: #f9fafb;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.mobileHeader {
+  height: 60px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 12px;
+}
+
+.mobileBody {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  flex: 1;
+}
+
+.mobileCard {
+  height: 100px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+  .macbook {
+    width: 500px;
+  }
+  
+  .iphone {
+    width: 150px;
+    bottom: -5%;
+    right: 5%;
+  }
+}
+
+@media (max-width: 768px) {
+  .macbook {
+    width: 400px;
+  }
+  
+  /* Masquer l'iPhone sur mobile */
+  .iphone {
+    display: none !important;
+  }
+  
+  .websitePreview {
+    padding: 1rem;
+    min-height: 200px;
+  }
+  
+  .previewContent {
+    grid-template-columns: 1fr !important;
+    gap: 0.75rem;
+  }
+  
+  .previewBox {
+    height: 80px;
+  }
+}
+
+/* Floating Elements */
+.floatingElements {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.floatingCircle {
+  position: absolute;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(168, 85, 247, 0.1));
+  transition: transform 0.3s ease-out;
+}
+
+.floatingCircle:nth-child(1) {
+  width: 400px;
+  height: 400px;
+  top: -100px;
+  right: -100px;
+  filter: blur(60px);
+}
+
+.floatingCircle:nth-child(2) {
+  width: 300px;
+  height: 300px;
+  bottom: -50px;
+  left: -50px;
+  filter: blur(50px);
+}
+
+/* Mode sombre */
+:global(.dark) .hero {
+  background: linear-gradient(to bottom right, #111827, #1f2937);
+}
+
+:global(.dark) .badge {
+  background: #374151;
+  color: #e5e7eb;
+}
+
+:global(.dark) .title {
+  color: white;
+}
+
+:global(.dark) .description {
+  color: #9ca3af;
+}
+
+:global(.dark) .ctaButton {
+  background: white;
+  color: #111827;
+}
+
+:global(.dark) .ctaButton:hover {
+  background: #f3f4f6;
+}
+
+:global(.dark) .screen {
+  background: #0f172a;
+}
+
+:global(.dark) .websitePreview {
+  background: #1e293b;
+}
+
+:global(.dark) .mobilePreview {
+  background: #1e293b;
+}
+
+:global(.dark) .iphoneScreen {
+  background: #0f172a;
+}
+
+:global(.dark) .iphoneNotch {
+  background: #0f172a;
+}
+
+/* Responsive - Titres */
+@media (max-width: 480px) {
+  .title {
+    font-size: 1.75rem;
+  }
+  
+  .description {
+    font-size: 0.9375rem;
+  }
+  
+  .macbook {
+    width: 320px;
+  }
+  
+  .mockupContainer {
+    height: 350px;
+  }
+  
+  .badge {
+    font-size: 0.8125rem;
+    padding: 0.4rem 0.875rem;
+  }
+  
+  .ctaButton {
+    padding: 0.875rem 1.75rem;
+    font-size: 0.9375rem;
+  }
+}
+
+@media (min-width: 481px) and (max-width: 768px) {
+  .title {
+    font-size: 2rem;
+  }
+  
+  .description {
+    font-size: 1rem;
+  }
+  
+  .hero {
+    min-height: auto;
+    padding: 0 1rem;
+  }
+  
+  .content {
+    padding-top: 5rem;
+    gap: 2rem;
+  }
+}

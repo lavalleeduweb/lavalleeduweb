@@ -1,0 +1,574 @@
+.pricing {
+  padding: 6rem 1.5rem;
+  background: white;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.title {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: #111827;
+  margin-bottom: 1rem;
+}
+
+.subtitle {
+  font-size: 1.125rem;
+  color: #6b7280;
+  margin-bottom: 2rem;
+}
+
+@media (min-width: 768px) {
+  .title {
+    font-size: 3rem;
+  }
+}
+
+/* Toggle */
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.5rem;
+  background: #f3f4f6;
+  border-radius: 9999px;
+}
+
+.toggleLabel {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #6b7280;
+  transition: color 0.3s;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.toggleLabel.active {
+  color: #111827;
+}
+
+.badge {
+  font-size: 0.75rem;
+  padding: 0.25rem 0.5rem;
+  background: #10b981;
+  color: white;
+  border-radius: 9999px;
+  font-weight: 600;
+}
+
+.toggleButton {
+  position: relative;
+  width: 3rem;
+  height: 1.5rem;
+  background: #d1d5db;
+  border: none;
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.toggleButton:hover {
+  background: #9ca3af;
+}
+
+.toggleSlider {
+  position: absolute;
+  top: 0.125rem;
+  left: 0.125rem;
+  width: 1.25rem;
+  height: 1.25rem;
+  background: white;
+  border-radius: 50%;
+  transition: transform 0.3s;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.toggleSliderActive {
+  transform: translateX(1.5rem);
+}
+
+/* Grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  gap: 2rem;
+  width: 100%;
+  margin-bottom: 3rem;
+}
+
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Card sans effet 3D */
+.card {
+  background: #ffffff;
+  border-radius: 1.5rem;
+  padding: 0;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 2px solid #e5e7eb;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.card:hover {
+  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.15);
+  border-color: #d1d5db;
+}
+
+.cardInner {
+  padding: 2rem;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* Carte populaire */
+.popular {
+  background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+  border-color: #4c1d95;
+  transform: scale(1.05);
+}
+
+@media (max-width: 768px) {
+  .popular {
+    transform: scale(1);
+  }
+}
+
+.popular:hover {
+  transform: scale(1.05);
+  box-shadow: 0 25px 50px -12px rgba(79, 70, 229, 0.4);
+}
+
+.popularBadge {
+  position: absolute;
+  top: -0.75rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  color: white;
+  padding: 0.5rem 1.5rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  z-index: 10;
+  box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.3);
+}
+
+/* Particules flottantes */
+.particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.particles span {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+  animation: float 3s ease-in-out infinite;
+}
+
+.particles span:nth-child(1) {
+  top: 20%;
+  left: 20%;
+  animation-delay: 0s;
+}
+
+.particles span:nth-child(2) {
+  top: 60%;
+  left: 80%;
+  animation-delay: 1s;
+}
+
+.particles span:nth-child(3) {
+  top: 80%;
+  left: 40%;
+  animation-delay: 2s;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translateY(-20px) scale(1.5);
+    opacity: 1;
+  }
+}
+
+/* Header de la carte */
+.cardHeader {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.iconBg {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 1.5rem;
+  border-radius: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #f3f4f6, #e5e7eb);
+  position: relative;
+  overflow: hidden;
+}
+
+.popular .iconBg {
+  background: linear-gradient(135deg, #312e81, #4c1d95);
+}
+
+.icon {
+  color: white;
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+  transition: transform 0.3s;
+}
+
+.card:hover .icon {
+  transform: scale(1.1) rotate(5deg);
+}
+
+.planName {
+  font-size: 1.75rem;
+  font-weight: bold;
+  color: #111827;
+  margin-bottom: 0.5rem;
+}
+
+.popular .planName {
+  color: white;
+}
+
+.planDescription {
+  font-size: 0.875rem;
+  color: #6b7280;
+  line-height: 1.5;
+}
+
+.popular .planDescription {
+  color: #cbd5e1;
+}
+
+/* Prix */
+.priceContainer {
+  text-align: center;
+  margin-bottom: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.popular .priceContainer {
+  border-bottom-color: #4c1d95;
+}
+
+.priceWrapper {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.25rem;
+  line-height: 1;
+}
+
+.currency {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #111827;
+  margin-top: 0.5rem;
+}
+
+.popular .currency {
+  color: white;
+}
+
+.price {
+  font-size: 3.5rem;
+  font-weight: bold;
+  color: #111827;
+  transition: all 0.3s;
+}
+
+.popular .price {
+  color: white;
+}
+
+.priceUnit {
+  font-size: 1rem;
+  color: #6b7280;
+  margin-top: 0.5rem;
+}
+
+.popular .priceUnit {
+  color: #cbd5e1;
+}
+
+.savings {
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  color: #10b981;
+  font-weight: 600;
+}
+
+.popular .savings {
+  color: #6ee7b7;
+}
+
+/* Features */
+.features {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 2rem 0;
+  flex-grow: 1;
+}
+
+.feature {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.75rem 0;
+  color: #374151;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.popular .feature {
+  color: #e5e7eb;
+}
+
+.checkWrapper {
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 0.375rem;
+  background: #10b981;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 0.125rem;
+}
+
+.popular .checkWrapper {
+  background: #6ee7b7;
+}
+
+.checkIcon {
+  color: white;
+}
+
+/* CTA Button */
+.ctaButton {
+  width: 100%;
+  padding: 1rem 1.5rem;
+  background: #111827;
+  color: white;
+  border: none;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.ctaButton:hover {
+  background: #1f2937;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.2);
+}
+
+.ctaButton svg {
+  transition: transform 0.3s;
+}
+
+.ctaButton:hover svg {
+  transform: translateX(4px);
+}
+
+.ctaButtonPopular {
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+}
+
+.ctaButtonPopular:hover {
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  box-shadow: 0 10px 25px -5px rgba(99, 102, 241, 0.4);
+}
+
+/* Glow effect */
+.glow {
+  position: absolute;
+  inset: -2px;
+  background: linear-gradient(135deg, transparent, rgba(99, 102, 241, 0.3), transparent);
+  border-radius: 1.5rem;
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.card:hover .glow {
+  opacity: 1;
+}
+
+.popular .glow {
+  background: linear-gradient(135deg, transparent, rgba(139, 92, 246, 0.5), transparent);
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding: 2.5rem;
+  background: linear-gradient(135deg, #f9fafb, #f3f4f6);
+  border-radius: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.footerIcon {
+  color: #6366f1;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+.footerText {
+  color: #6b7280;
+  font-size: 0.875rem;
+  line-height: 1.75;
+  max-width: 600px;
+}
+
+/* Mode sombre */
+:global(.dark) .pricing {
+  background: #0f172a;
+}
+
+:global(.dark) .title {
+  color: white;
+}
+
+:global(.dark) .subtitle {
+  color: #9ca3af;
+}
+
+:global(.dark) .toggle {
+  background: #1e293b;
+}
+
+:global(.dark) .toggleLabel {
+  color: #9ca3af;
+}
+
+:global(.dark) .toggleLabel.active {
+  color: white;
+}
+
+:global(.dark) .toggleButton {
+  background: #475569;
+}
+
+:global(.dark) .card {
+  background: #1e293b;
+  border-color: #334155;
+}
+
+:global(.dark) .card:hover {
+  border-color: #475569;
+}
+
+:global(.dark) .iconBg {
+  background: linear-gradient(135deg, #334155, #475569);
+}
+
+:global(.dark) .icon {
+  color: white;
+}
+
+:global(.dark) .planName {
+  color: white;
+}
+
+:global(.dark) .planDescription {
+  color: #94a3b8;
+}
+
+:global(.dark) .currency,
+:global(.dark) .price {
+  color: white;
+}
+
+:global(.dark) .priceUnit {
+  color: #94a3b8;
+}
+
+:global(.dark) .priceContainer {
+  border-bottom-color: #334155;
+}
+
+:global(.dark) .feature {
+  color: #cbd5e1;
+}
+
+:global(.dark) .ctaButton {
+  background: white;
+  color: #111827;
+}
+
+:global(.dark) .ctaButton:hover {
+  background: #f3f4f6;
+}
+
+:global(.dark) .footer {
+  background: linear-gradient(135deg, #1e293b, #334155);
+}
+
+:global(.dark) .footerText {
+  color: #94a3b8;
+}
+
+:global(.dark) .footerIcon {
+  color: #a78bfa;
+}
