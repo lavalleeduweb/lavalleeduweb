@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import { Mail, Phone, MapPin, Facebook, Twitter, Instagram, Linkedin, Github } from 'lucide-react'
+import { Mail, MapPin, Facebook, Instagram, Linkedin } from 'lucide-react'
 import styles from './Footer.module.css'
 
 export default function Footer() {
@@ -26,12 +26,11 @@ export default function Footer() {
     { name: 'Cookies', href: '#' },
   ]
 
+  // TODO: remplace les href '#' par tes vrais liens de profils
   const socialLinks = [
-    { name: 'Facebook', icon: Facebook, href: 'https://facebook.com', color: '#1877F2' },
-    { name: 'Twitter', icon: Twitter, href: 'https://twitter.com', color: '#1DA1F2' },
-    { name: 'Instagram', icon: Instagram, href: 'https://instagram.com', color: '#E4405F' },
-    { name: 'LinkedIn', icon: Linkedin, href: 'https://linkedin.com', color: '#0A66C2' },
-    { name: 'GitHub', icon: Github, href: 'https://github.com', color: '#181717' },
+    { name: 'Instagram', icon: Instagram, href: '#', color: '#E4405F' },
+    { name: 'LinkedIn', icon: Linkedin, href: '#', color: '#0A66C2' },
+    { name: 'Facebook', icon: Facebook, href: '#', color: '#1877F2' },
   ]
 
   return (

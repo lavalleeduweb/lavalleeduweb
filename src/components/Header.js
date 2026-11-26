@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import Image from 'next/image'
-import { Home, Briefcase, DollarSign, Mail } from 'lucide-react'
+import { Home, Briefcase, DollarSign, Mail, Monitor } from 'lucide-react'
 import styles from './Header.module.css'
 
 export default function Header() {
@@ -15,7 +15,7 @@ export default function Header() {
       setIsScrolled(window.scrollY > 50)
 
       // Détecter la section active
-      const sections = ['accueil', 'services', 'pricing', 'contact']
+      const sections = ['accueil', 'services', 'process', 'portfolio', 'pricing', 'contact']
       const scrollPosition = window.scrollY + 200
 
       for (const section of sections) {
@@ -47,6 +47,7 @@ export default function Header() {
   const navItems = [
     { id: 'accueil', label: 'Accueil', icon: Home },
     { id: 'services', label: 'Services', icon: Briefcase },
+    { id: 'portfolio', label: 'Réalisations', icon: Monitor },
     { id: 'pricing', label: 'Tarifs', icon: DollarSign },
     { id: 'contact', label: 'Contact', icon: Mail },
   ]

@@ -8,37 +8,37 @@ export default function Services() {
       Icon: Sparkles,
       title: 'Design UI/UX',
       description: 'Interfaces modernes et intuitives qui captivent vos utilisateurs.',
-      gradient: 'from-purple-500 to-pink-500'
+      gradient: 'gradientPurple'
     },
     {
       Icon: Zap,
       title: 'Développement',
       description: 'Sites ultra-rapides et optimisés pour tous les appareils.',
-      gradient: 'from-yellow-500 to-orange-500'
+      gradient: 'gradientYellow'
     },
     {
       Icon: Target,
       title: 'SEO & Analytics',
       description: 'Visibilité maximale sur Google et suivi de performance.',
-      gradient: 'from-blue-500 to-cyan-500'
+      gradient: 'gradientBlue'
     },
     {
       Icon: ShoppingCart,
       title: 'E-commerce',
       description: 'Boutiques en ligne performantes et sécurisées.',
-      gradient: 'from-green-500 to-emerald-500'
+      gradient: 'gradientGreen'
     },
     {
       Icon: Smartphone,
       title: 'Progressive Web Apps',
       description: 'Expériences web qui ressemblent à des apps natives.',
-      gradient: 'from-indigo-500 to-purple-500'
+      gradient: 'gradientIndigo'
     },
     {
       Icon: RefreshCw,
       title: 'Support continu',
       description: 'Maintenance et évolutions pour garantir la performance.',
-      gradient: 'from-red-500 to-pink-500'
+      gradient: 'gradientRed'
     }
   ]
 

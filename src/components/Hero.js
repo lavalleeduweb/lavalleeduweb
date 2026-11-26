@@ -63,7 +63,7 @@ export default function Hero() {
           </AnimateOnScroll>
           
           <AnimateOnScroll animation="scale" delay={300}>
-            <button 
+            <button
               onClick={scrollToContact}
               className={styles.ctaButton}
             >
@@ -72,6 +72,22 @@ export default function Hero() {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
               </svg>
             </button>
+          </AnimateOnScroll>
+
+          <AnimateOnScroll animation="fadeUp" delay={400}>
+            <div className={styles.trustStrip}>
+              <div className={styles.trustItem}>
+                <span className={styles.trustCheck}>✓</span>10+ sites livrés
+              </div>
+              <span className={styles.trustDot} />
+              <div className={styles.trustItem}>
+                <span className={styles.trustCheck}>✓</span>Livraison en 3 semaines
+              </div>
+              <span className={styles.trustDot} />
+              <div className={styles.trustItem}>
+                <span className={styles.trustCheck}>✓</span>Satisfaction garantie
+              </div>
+            </div>
           </AnimateOnScroll>
         </div>
 

@@ -58,8 +58,6 @@ export default function Contact() {
         EMAILJS_CONFIG.publicKey
       )
 
-      console.log('Email envoyé avec succès:', result)
-      
       setStatus({
         type: 'success',
         message: '✅ Message envoyé avec succès ! Nous vous répondrons dans les plus brefs délais.'

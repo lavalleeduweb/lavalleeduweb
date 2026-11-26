@@ -42,9 +42,9 @@ export default function AnimateOnScroll({
     <div
       ref={ref}
       className={`${styles.animate} ${styles[animation]} ${isVisible ? styles.visible : ''} ${className}`}
-      style={{ 
-        animationDelay: `${delay}ms`,
-        animationDuration: `${duration}s`
+      style={{
+        transitionDelay: isVisible ? `${delay}ms` : '0ms',
+        transitionDuration: `${duration}s`
       }}
     >
       {children}

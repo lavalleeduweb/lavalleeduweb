@@ -1,6 +1,5 @@
 .portfolio {
   padding: 6rem 1.5rem;
-  background: #f9fafb;
   width: 100%;
 }
 
@@ -10,16 +9,18 @@
   width: 100%;
 }
 
+/* ── Header ── */
 .header {
   text-align: center;
-  margin-bottom: 4rem;
+  margin-bottom: 3.5rem;
 }
 
 .title {
   font-size: 2.5rem;
-  font-weight: bold;
+  font-weight: 800;
   color: #111827;
-  margin-bottom: 1rem;
+  margin-bottom: 0.75rem;
+  letter-spacing: -0.02em;
 }
 
 .subtitle {
@@ -27,125 +28,198 @@
   color: #6b7280;
 }
 
-.grid {
-  display: grid;
-  grid-template-columns: repeat(1, 1fr);
-  gap: 2rem;
-  width: 100%;
-}
-
 @media (min-width: 768px) {
-  .title {
-    font-size: 3rem;
-  }
+  .title { font-size: 3rem; }
 }
 
-@media (min-width: 1024px) {
-  .grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-.card {
-  background: white;
-  border-radius: 1rem;
-  overflow: hidden;
-  transition: all 0.5s;
-  width: 100%;
-}
-
-.card:hover {
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
-  transform: translateY(-8px);
-}
-
-.imageContainer {
-  height: 14rem;
+/* ── Carrousel ── */
+.carouselWrapper {
   position: relative;
-  overflow: hidden;
+}
+
+.track {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding-bottom: 0.5rem;
+  padding-right: 2rem;
+}
+
+.track::-webkit-scrollbar {
+  display: none;
+}
+
+/* ── Flèches ── */
+.arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  border: none;
+  background: white;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
   display: flex;
   align-items: center;
   justify-content: center;
+  cursor: pointer;
+  color: #374151;
+  transition: all 0.2s ease;
 }
 
-.imageOverlay {
+.arrow:hover {
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  color: white;
+  box-shadow: 0 4px 20px rgba(139, 92, 246, 0.4);
+}
+
+.arrowLeft  { left: -1.25rem; }
+.arrowRight { right: -1.25rem; }
+
+.arrowHidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (max-width: 640px) {
+  .arrow {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+
+  .arrowLeft  { left: 0.25rem; }
+  .arrowRight { right: 0.25rem; }
+}
+
+/* ── Carte ── */
+.card {
+  scroll-snap-align: start;
+  flex: 0 0 calc(100% - 2rem);
+  background: white;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  border: 1px solid #f3f4f6;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.14);
+}
+
+@media (min-width: 640px) {
+  .card { flex: 0 0 calc(50% - 0.75rem); }
+}
+
+@media (min-width: 1024px) {
+  .card { flex: 0 0 calc(33.333% - 1rem); }
+}
+
+/* ── Zone image ── */
+.imageArea {
+  position: relative;
+  height: 14rem;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center top;
+}
+
+.overlay {
   position: absolute;
   inset: 0;
-  background: rgba(0, 0, 0, 0);
-  transition: background 0.3s;
+  background: rgba(10, 5, 30, 0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.3s ease;
 }
 
-.card:hover .imageOverlay {
-  background: rgba(0, 0, 0, 0.1);
+.card:hover .overlay {
+  background: rgba(10, 5, 30, 0.52);
 }
 
-.blue {
-  background: linear-gradient(to bottom right, #3b82f6, #06b6d4);
+.visitBtn {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.6rem 1.4rem;
+  background: white;
+  color: #111827;
+  font-weight: 600;
+  font-size: 0.875rem;
+  border-radius: 9999px;
+  text-decoration: none;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.25s ease, transform 0.25s ease, background 0.2s, color 0.2s;
 }
 
-.purple {
-  background: linear-gradient(to bottom right, #a855f7, #ec4899);
+.card:hover .visitBtn {
+  opacity: 1;
+  transform: translateY(0);
 }
 
-.orange {
-  background: linear-gradient(to bottom right, #f97316, #ef4444);
+.visitBtn:hover {
+  background: #6366f1;
+  color: white;
 }
 
-.cardContent {
+/* ── Contenu ── */
+.cardBody {
   padding: 1.5rem;
-  text-align: center;
 }
 
 .category {
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: #6b7280;
-  margin-bottom: 0.5rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  color: #8b5cf6;
+  display: block;
+  margin-bottom: 0.4rem;
 }
 
 .cardTitle {
-  font-size: 1.25rem;
-  font-weight: bold;
+  font-size: 1.2rem;
+  font-weight: 700;
   color: #111827;
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.45rem;
+  letter-spacing: -0.01em;
 }
 
-.cardDescription {
+.cardDesc {
+  font-size: 0.875rem;
   color: #6b7280;
-  line-height: 1.75;
-}
-/* Ajoutez ces règles à la fin du fichier */
-
-:global(.dark) .portfolio {
-  background: #111827;
+  line-height: 1.65;
+  margin-bottom: 1rem;
 }
 
-:global(.dark) .title {
-  color: white;
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
 }
 
-:global(.dark) .subtitle {
-  color: #9ca3af;
+.tag {
+  font-size: 0.7rem;
+  font-weight: 500;
+  padding: 0.2rem 0.6rem;
+  border-radius: 9999px;
+  background: #f3f4f6;
+  color: #6b7280;
 }
 
-:global(.dark) .card {
-  background: #1f2937;
-}
-
-:global(.dark) .card:hover {
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-}
-
-:global(.dark) .category {
-  color: #9ca3af;
-}
-
-:global(.dark) .cardTitle {
-  color: white;
-}
-
-:global(.dark) .cardDescription {
-  color: #cbd5e1;
-}
+/* ── Dark mode ── */
+:global(.dark) .title       { color: white; }
+:global(.dark) .subtitle    { color: #9ca3af; }
+:global(.dark) .card        { background: #1f2937; border-color: #374151; }
+:global(.dark) .arrow       { background: #1f2937; color: #d1d5db; box-shadow: 0 4px 20px rgba(0,0,0,0.3); }
+:global(.dark) .cardTitle   { color: white; }
+:global(.dark) .cardDesc    { color: #9ca3af; }
+:global(.dark) .tag         { background: #374151; color: #9ca3af; }
+:global(.dark) .visitBtn    { background: white; color: #111827; }

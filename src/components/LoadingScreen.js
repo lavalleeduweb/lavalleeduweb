@@ -24,7 +24,7 @@ export default function LoadingScreen() {
     // Masquer le loader après animation
     const timeout = setTimeout(() => {
       setIsLoading(false)
-    }, 2500)
+    }, 1200)
 
     return () => {
       clearInterval(interval)

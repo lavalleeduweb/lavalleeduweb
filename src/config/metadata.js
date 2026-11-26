@@ -85,11 +85,7 @@ export const homeMetadata = {
   },
   
   // Verification
-  verification: {
-    google: "votre-code-google-search-console",
-    // yandex: "votre-code-yandex",
-    // bing: "votre-code-bing",
-  },
+  // verification: { google: "TON-CODE-GOOGLE-SEARCH-CONSOLE" },
   
   // Alternates (multi-langue si besoin)
   alternates: {
@@ -113,8 +109,7 @@ export const organizationSchema = {
   "url": siteConfig.url,
   "logo": `${siteConfig.url}/images/logo.png`,
   "image": siteConfig.ogImage,
-  "telephone": "+33-1-23-45-67-89",
-  "email": "contact@lavallee-du-web.fr",
+  "email": "lavalleeduweb@gmail.com",
   "address": {
     "@type": "PostalAddress",
     "addressLocality": "Saint-Brandan",

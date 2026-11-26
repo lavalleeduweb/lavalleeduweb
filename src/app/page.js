@@ -3,9 +3,13 @@ import { organizationSchema, servicesSchema, offersSchema, breadcrumbSchema } fr
 import Header from '@/components/Header'
 import Hero from '@/components/Hero'
 import Services from '@/components/Services'
+import About from '@/components/About'
+import TechStack from '@/components/TechStack'
 import Process from '@/components/Process'
 import Portfolio from '@/components/Portfolio'
+import Testimonials from '@/components/Testimonials'
 import Pricing from '@/components/Pricing'
+import FAQ from '@/components/FAQ'
 import Contact from '@/components/Contact'
 import Footer from '@/components/Footer'
 
@@ -46,10 +50,14 @@ export default function Home() {
       <Header />
       <main>
         <Hero />
+        <TechStack />
         <Services />
+        <About />
         <Process />
         <Portfolio />
+        <Testimonials />
         <Pricing />
+        <FAQ />
         <Contact />
       </main>
       <Footer />

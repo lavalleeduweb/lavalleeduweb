@@ -2,28 +2,6 @@
    MICRO-ANIMATIONS GLOBALES
    =================================== */
 
-/* Animations des boutons */
-button, .button, a[class*="Button"] {
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-button:hover, .button:hover, a[class*="Button"]:hover {
-  transform: translateY(-2px);
-}
-
-button:active, .button:active, a[class*="Button"]:active {
-  transform: translateY(0);
-}
-
-/* Animation des cartes */
-[class*="card"]:not([class*="scroll-stack-card"]) {
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-[class*="card"]:hover:not([class*="scroll-stack-card"]) {
-  transform: translateY(-8px);
-}
-
 /* Animation des liens */
 a {
   transition: color 0.3s ease, opacity 0.3s ease;

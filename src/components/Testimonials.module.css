@@ -1,0 +1,128 @@
+.testimonials {
+  padding: 6rem 1.5rem;
+  width: 100%;
+}
+
+.container {
+  max-width: 1152px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* ── Header ── */
+.header {
+  text-align: center;
+  margin-bottom: 3.5rem;
+}
+
+.title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #111827;
+  margin-bottom: 0.75rem;
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  font-size: 1.125rem;
+  color: #6b7280;
+}
+
+@media (min-width: 768px) {
+  .title { font-size: 3rem; }
+}
+
+/* ── Grille ── */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 1024px) {
+  .grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* ── Carte ── */
+.card {
+  background: white;
+  border-radius: 1.25rem;
+  padding: 2rem;
+  border: 1px solid #f3f4f6;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.1);
+}
+
+/* ── Étoiles ── */
+.stars {
+  display: flex;
+  gap: 0.2rem;
+}
+
+.star {
+  color: #f59e0b;
+  fill: #f59e0b;
+}
+
+/* ── Citation ── */
+.quote {
+  font-size: 0.95rem;
+  color: #374151;
+  line-height: 1.75;
+  flex: 1;
+  font-style: italic;
+}
+
+/* ── Auteur ── */
+.author {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding-top: 1rem;
+  border-top: 1px solid #f3f4f6;
+}
+
+.avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 0.8rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  letter-spacing: 0.03em;
+}
+
+.authorName {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #111827;
+}
+
+.authorRole {
+  font-size: 0.78rem;
+  color: #9ca3af;
+  margin-top: 0.1rem;
+}
+
+/* ── Dark mode ── */
+:global(.dark) .title      { color: white; }
+:global(.dark) .subtitle   { color: #9ca3af; }
+:global(.dark) .card       { background: #1f2937; border-color: #374151; }
+:global(.dark) .quote      { color: #d1d5db; }
+:global(.dark) .author     { border-color: #374151; }
+:global(.dark) .authorName { color: white; }
