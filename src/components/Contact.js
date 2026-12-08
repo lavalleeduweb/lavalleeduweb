@@ -211,7 +211,7 @@ export default function Contact() {
               Vous préférez nous contacter directement ?
             </p>
             <div className={styles.contactMethods}>
-              <a href="mailto:contact@lavallee-du-web.fr" className={styles.contactMethod}>
+              <a href="mailto:lavalleeduweb@gmail.com" className={styles.contactMethod}>
                 📧 lavalleeduweb@gmail.com
               </a>
             </div>

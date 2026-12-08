@@ -108,7 +108,7 @@ export default function Footer() {
             <ul className={styles.contactList}>
               <li className={styles.contactItem}>
                 <Mail size={18} className={styles.contactIcon} />
-                <a href="mailto:contact@lavallee-du-web.fr" className={styles.contactLink}>
+                <a href="mailto:lavalleeduweb@gmail.com" className={styles.contactLink}>
                   lavalleeduweb@gmail.com
                 </a>
               </li>

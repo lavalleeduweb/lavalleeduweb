@@ -5,37 +5,37 @@ import styles from './LoadingScreen.module.css'
 
 export default function LoadingScreen() {
   const [isLoading, setIsLoading] = useState(true)
+  const [isFadingOut, setIsFadingOut] = useState(false)
   const [progress, setProgress] = useState(0)
 
   useEffect(() => {
-    // Simuler le chargement progressif
     const interval = setInterval(() => {
       setProgress(prev => {
         if (prev >= 100) {
           clearInterval(interval)
           return 100
         }
-        // Accélération progressive
         const increment = prev < 50 ? 5 : prev < 80 ? 10 : 15
         return Math.min(prev + increment, 100)
       })
     }, 100)
 
-    // Masquer le loader après animation
-    const timeout = setTimeout(() => {
-      setIsLoading(false)
-    }, 1200)
+    // Démarrer le fade-out à 900ms
+    const fadeTimer = setTimeout(() => setIsFadingOut(true), 900)
+    // Retirer du DOM à 1200ms (après 300ms d'animation)
+    const hideTimer = setTimeout(() => setIsLoading(false), 1200)
 
     return () => {
       clearInterval(interval)
-      clearTimeout(timeout)
+      clearTimeout(fadeTimer)
+      clearTimeout(hideTimer)
     }
   }, [])
 
   if (!isLoading) return null
 
   return (
-    <div className={styles.loadingScreen}>
+    <div className={`${styles.loadingScreen} ${isFadingOut ? styles.fadingOut : ''}`}>
       <div className={styles.content}>
         {/* Logo ou texte */}
         <div className={styles.logoContainer}>

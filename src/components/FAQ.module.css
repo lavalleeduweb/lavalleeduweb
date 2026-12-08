@@ -99,7 +99,7 @@
 }
 
 .answerOpen {
-  max-height: 500px;
+  max-height: 800px;
 }
 
 .answer p {
@@ -135,6 +135,7 @@
 }
 
 /* ── Dark mode ── */
+:global(.dark) .faq        { background: #0f172a; }
 :global(.dark) .title      { color: white; }
 :global(.dark) .subtitle   { color: #9ca3af; }
 :global(.dark) .item       { background: #1f2937; border-color: #374151; }

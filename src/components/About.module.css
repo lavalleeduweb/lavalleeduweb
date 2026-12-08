@@ -116,6 +116,7 @@
 }
 
 /* ── Dark mode ── */
+:global(.dark) .about   { background: #0f172a; }
 :global(.dark) .title   { color: white; }
 :global(.dark) .intro   { color: #d1d5db; }
 :global(.dark) .detail  { color: #9ca3af; }

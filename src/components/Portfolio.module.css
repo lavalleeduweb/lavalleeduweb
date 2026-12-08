@@ -214,7 +214,21 @@
   color: #6b7280;
 }
 
+/* ── Bouton toujours visible sur mobile (pas de hover) ── */
+@media (hover: none) {
+  .visitBtn {
+    opacity: 1;
+    transform: translateY(0);
+    background: rgba(255, 255, 255, 0.95);
+  }
+
+  .overlay {
+    background: rgba(10, 5, 30, 0.35);
+  }
+}
+
 /* ── Dark mode ── */
+:global(.dark) .portfolio   { background: #0f172a; }
 :global(.dark) .title       { color: white; }
 :global(.dark) .subtitle    { color: #9ca3af; }
 :global(.dark) .card        { background: #1f2937; border-color: #374151; }

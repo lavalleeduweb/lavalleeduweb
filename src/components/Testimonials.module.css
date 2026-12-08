@@ -119,7 +119,17 @@
   margin-top: 0.1rem;
 }
 
+/* ── Carte orpheline centrée sur tablette ── */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    max-width: 50%;
+    margin: 0 auto;
+  }
+}
+
 /* ── Dark mode ── */
+:global(.dark) .testimonials { background: #0f172a; }
 :global(.dark) .title      { color: white; }
 :global(.dark) .subtitle   { color: #9ca3af; }
 :global(.dark) .card       { background: #1f2937; border-color: #374151; }

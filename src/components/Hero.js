@@ -15,7 +15,9 @@ export default function Hero() {
       setMousePosition({ x, y })
     }
 
-    window.addEventListener('mousemove', handleMouseMove)
+    if (!window.matchMedia('(hover: none)').matches) {
+      window.addEventListener('mousemove', handleMouseMove)
+    }
 
     // Déclencher les animations Hero après la fin du LoadingScreen (1200ms) + marge
     const heroTimer = setTimeout(() => setHeroReady(true), 1300)
@@ -24,7 +26,9 @@ export default function Hero() {
     const phoneTimer = setTimeout(() => setIsPhoneVisible(true), 2400)
 
     return () => {
-      window.removeEventListener('mousemove', handleMouseMove)
+      if (!window.matchMedia('(hover: none)').matches) {
+        window.removeEventListener('mousemove', handleMouseMove)
+      }
       clearTimeout(heroTimer)
       clearTimeout(phoneTimer)
     }

@@ -550,12 +550,13 @@
 }
 
 :global(.dark) .ctaButton {
-  background: white;
-  color: #111827;
+  background: linear-gradient(135deg, #818cf8, #a78bfa);
+  color: white;
+  box-shadow: 0 8px 24px rgba(129, 140, 248, 0.3);
 }
 
 :global(.dark) .ctaButton:hover {
-  background: #f3f4f6;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
 }
 
 :global(.dark) .screen {
@@ -580,27 +581,32 @@
 
 /* Responsive - Titres */
 @media (max-width: 480px) {
+  .hero {
+    min-height: auto;
+    padding-bottom: 3rem;
+  }
+
   .title {
     font-size: 1.75rem;
   }
-  
+
   .description {
     font-size: 0.9375rem;
   }
-  
+
   .macbook {
     width: 320px;
   }
-  
+
   .mockupContainer {
     height: 350px;
   }
-  
+
   .badge {
     font-size: 0.8125rem;
     padding: 0.4rem 0.875rem;
   }
-  
+
   .ctaButton {
     padding: 0.875rem 1.75rem;
     font-size: 0.9375rem;
