@@ -15,6 +15,15 @@ const projects = [
     tags: ['Next.js', 'Tailwind'],
     accent: 'blue',
   },
+  {
+    title: 'Lavallee du Web',
+    category: 'Site Vitrine',
+    description: 'Site vitrine freelance moderne avec animations fluides, carousel de réalisations et formulaire de contact.',
+    url: 'https://xn--lavalleduweb-geb.fr',
+    image: null,
+    tags: ['Next.js', 'Tailwind', 'EmailJS'],
+    accent: 'indigo',
+  },
 ]
 // ─────────────────────────────────────────────────────────────────────────────
 
