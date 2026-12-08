@@ -20,10 +20,8 @@ export default function Footer() {
   ]
 
   const legal = [
-    { name: 'Mentions légales', href: '#' },
-    { name: 'Politique de confidentialité', href: '#' },
-    { name: 'CGV', href: '#' },
-    { name: 'Cookies', href: '#' },
+    { name: 'Mentions légales', href: '/mentions-legales' },
+    { name: 'CGV', href: '/cgv' },
   ]
 
   // TODO: remplace les href '#' par tes vrais liens de profils
