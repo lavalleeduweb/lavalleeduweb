@@ -1,12 +1,12 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import AnimateOnScroll from './AnimateOnScroll'
 import styles from './Hero.module.css'
 
 export default function Hero() {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 })
   const [isPhoneVisible, setIsPhoneVisible] = useState(false)
+  const [heroReady, setHeroReady] = useState(false)
 
   useEffect(() => {
     const handleMouseMove = (e) => {
@@ -16,15 +16,16 @@ export default function Hero() {
     }
 
     window.addEventListener('mousemove', handleMouseMove)
-    
-    // 🎯 ATTENDRE LA FIN DU LOADING (2500ms) + 800ms
-    // Total : 3300ms après le chargement de la page
-    const phoneTimer = setTimeout(() => {
-      setIsPhoneVisible(true)
-    }, 3300)
+
+    // Déclencher les animations Hero après la fin du LoadingScreen (1200ms) + marge
+    const heroTimer = setTimeout(() => setHeroReady(true), 1300)
+
+    // iPhone apparaît un peu après
+    const phoneTimer = setTimeout(() => setIsPhoneVisible(true), 2400)
 
     return () => {
       window.removeEventListener('mousemove', handleMouseMove)
+      clearTimeout(heroTimer)
       clearTimeout(phoneTimer)
     }
   }, [])
@@ -36,17 +37,22 @@ export default function Hero() {
     }
   }
 
+  const hi = (delay) => ({
+    className: `${styles.heroItem} ${heroReady ? styles.heroItemReady : ''}`,
+    style: { transitionDelay: heroReady ? `${delay}ms` : '0ms' },
+  })
+
   return (
     <section id="accueil" className={styles.hero}>
       <div className={styles.content}>
         <div className={styles.textContent}>
-          <AnimateOnScroll animation="fadeDown" delay={0}>
+          <div {...hi(0)}>
             <div className={styles.badge}>
               Agence de Création Web
             </div>
-          </AnimateOnScroll>
-          
-          <AnimateOnScroll animation="fadeUp" delay={100}>
+          </div>
+
+          <div {...hi(100)}>
             <h1 className={styles.title}>
               Créons votre
               <br />
@@ -54,15 +60,15 @@ export default function Hero() {
                 présence digitale
               </span>
             </h1>
-          </AnimateOnScroll>
-          
-          <AnimateOnScroll animation="fadeUp" delay={200}>
+          </div>
+
+          <div {...hi(200)}>
             <p className={styles.description}>
               Des sites web modernes et performants qui transforment vos visiteurs en clients.
             </p>
-          </AnimateOnScroll>
-          
-          <AnimateOnScroll animation="scale" delay={300}>
+          </div>
+
+          <div {...hi(300)}>
             <button
               onClick={scrollToContact}
               className={styles.ctaButton}
@@ -72,9 +78,9 @@ export default function Hero() {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
               </svg>
             </button>
-          </AnimateOnScroll>
+          </div>
 
-          <AnimateOnScroll animation="fadeUp" delay={400}>
+          <div {...hi(400)}>
             <div className={styles.trustStrip}>
               <div className={styles.trustItem}>
                 <span className={styles.trustCheck}>✓</span>10+ sites livrés
@@ -88,13 +94,13 @@ export default function Hero() {
                 <span className={styles.trustCheck}>✓</span>Satisfaction garantie
               </div>
             </div>
-          </AnimateOnScroll>
+          </div>
         </div>
 
         {/* Mockup 3D Section */}
         <div className={styles.mockupContainer}>
-          <AnimateOnScroll animation="scale" delay={400}>
-            <div 
+          <div {...hi(500)}>
+            <div
               className={styles.mockup3D}
               style={{
                 transform: `
@@ -156,7 +162,7 @@ export default function Hero() {
                 </div>
               </div>
             </div>
-          </AnimateOnScroll>
+          </div>
         </div>
       </div>
 

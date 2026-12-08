@@ -52,6 +52,12 @@
   flex-shrink: 0;
 }
 
+@media (max-width: 768px) {
+  .track {
+    animation-duration: 30s;
+  }
+}
+
 @media (max-width: 480px) {
   .badge {
     font-size: 0.75rem;
@@ -65,7 +71,7 @@
   }
 
   .track {
-    animation-duration: 18s;
+    animation-duration: 35s;
   }
 }
 

@@ -1,3 +1,15 @@
+/* ── Animations Hero (timer-based, synchronisées avec le LoadingScreen) ── */
+.heroItem {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.heroItemReady {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 .hero {
   min-height: 100vh;
   display: flex;
